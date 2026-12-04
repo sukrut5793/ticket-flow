@@ -5,6 +5,7 @@
 **/coverage/
 **/.angular/
 **/out-tsc/
+**/.tsupgrader/
 **/*.class
 **/*.jar
 **/*.war

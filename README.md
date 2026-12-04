@@ -9,9 +9,9 @@ TicketFlow is a planned single-organization service desk for employees and suppo
 | Java | 21 (required by the backend build) |
 | Spring Boot | 4.2.0 |
 | Maven | 3.10.2 via Maven Wrapper 3.3.4 |
-| Angular | 19.2.x |
-| Node.js | 18.19.1+ (18.x), 20.11.1+ (20.x), or 22.0.0+ |
-| TypeScript | 5.7.x |
+| Angular | 22.3.x |
+| Node.js | 22.22.3 (Node 22 LTS; CI version) |
+| TypeScript | 6.0.x |
 | RxJS | 7.8.x |
 
 The design documents describe a broader target architecture, including PostgreSQL, OIDC identity, and event-driven workflows. These are not all implemented in the current starter applications.
@@ -19,7 +19,7 @@ The design documents describe a broader target architecture, including PostgreSQ
 ## Prerequisites
 
 - JDK 21
-- Node.js compatible with Angular 19 and npm 8 or later
+- Node.js 22.22.3 and npm 8 or later
 - A browser for the Angular Karma tests
 - Git
 
@@ -53,6 +53,7 @@ npm start
 ```
 
 The Angular development server is available at <http://localhost:4200>. Spring Boot uses its default port, 8080.
+The backend health endpoint is <http://localhost:8080/actuator/health>; a healthy response is `{"status":"UP"}`.
 
 ## Build and test
 
@@ -68,13 +69,14 @@ From `frontend`:
 ```powershell
 npm ci
 npm run build
-npm test -- --watch=false
+npm run test:ci
 ```
 
-The Angular test command runs the Karma tests once and requires a supported browser.
+The Angular CI test script runs the Karma tests once in Chrome Headless. GitHub Actions runs both application checks for pull requests and pushes to `main`; both are required checks on `main`.
 
 ## Architecture and project references
 
+- [ADR 0001: Organize application code by feature](docs/adr/0001-module-layout.md)
 - [Master technical specification and implementation plan](docs/TicketFlow_Master_Technical_Specification.md)
 - [Project charter and requirements](docs/TicketFlow_Project_Charter_and_Requirements.pdf)
 - [High-level software design](docs/TicketFlow_High_Level_Software_Design_v0.3.pdf)
